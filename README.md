@@ -41,3 +41,31 @@ React + Express monorepo scaffold for the Golf Charity Subscription Platform PRD
 - The backend now targets MongoDB for persistence and uses in-memory fallback data when MongoDB is not configured.
 - Current frontend pages are scaffolded with realistic domain models and seeded mock data.
 - Auth currently uses a local demo/session flow while the backend persists profile data into MongoDB-ready services.
+
+## Vercel Deployment
+
+Deploy the frontend and backend as separate Vercel projects.
+
+### Frontend project
+
+- Root Directory: `client`
+- Framework Preset: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+### Backend project
+
+- Root Directory: `server`
+- Framework Preset: `Other`
+- Build Command: `npm run build`
+
+For the backend, Vercel uses [server/src/index.ts](/E:/Golf Charity Subscription Platform/server/src/index.ts) as the serverless entrypoint.
+Local development still uses [server/src/dev.ts](/E:/Golf Charity Subscription Platform/server/src/dev.ts).
+
+### Backend environment variables
+
+- `MONGODB_URI`
+- `MONGODB_DB_NAME`
+- `FRONTEND_URL`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
